@@ -1,0 +1,62 @@
+# Example Terraform variables file
+# Copy this file to terraform.tfvars and modify the values as needed
+
+# Basic Configuration
+resource_group_name = "rg-myproject-dev"
+location           = "West Europe"
+prefix             = "myproject-dev"
+
+# IIS Web Servers Configuration
+# webserver_count = 2  # Number of IIS web servers (default: 2)
+
+# Jump Host Configuration
+jump_host_size = "Standard_B2s"
+admin_username = "azureuser"
+
+# SQL Configuration
+sql_admin_username = "sqladmin"
+
+# Key Vault Configuration
+use_existing_key_vault      = false  # Set to true if using existing Key Vault
+key_vault_name             = ""      # Leave empty to auto-generate name, or specify existing Key Vault name
+key_vault_resource_group   = ""      # Required only if use_existing_key_vault = true
+
+# Key Vault Secret Names
+vm_admin_password_secret_name  = "vm-admin-password"
+sql_admin_password_secret_name = "sql-admin-password"
+
+# Tags
+common_tags = {
+  Environment = "Development"
+  Project     = "MyProject"
+  ManagedBy   = "Terraform"
+  Owner       = "DevOps Team"
+}
+
+# SQL Server VM Configuration
+sql_vm_size = "Standard_D4s_v3"
+sql_data_disk_size_gb = 128
+sql_log_disk_size_gb = 64
+
+# VPN Gateway Configuration for AWS Connectivity
+enable_bgp = false
+vpn_gateway_sku = "VpnGw1"
+
+# AWS VPN Configuration (fill these values based on your AWS setup)
+aws_vpn_gateway_ip = "1.2.3.4"  # Replace with actual AWS VPN Gateway public IP
+aws_vpc_cidr_blocks = ["172.16.0.0/16", "172.17.0.0/16"]  # Replace with actual AWS VPC CIDR blocks
+vpn_shared_key = "YourSecureSharedKey123!"  # Must match AWS side configuration
+
+# VM Configuration
+vm_timezone = "W. Europe Standard Time"  # West Europe timezone
+
+# Storage Account Configuration
+storage_lifecycle_delete_after_days = 30    # Delete blobs after 30 days
+storage_cool_tier_after_days = 7            # Move to cool tier after 7 days
+storage_archive_tier_after_days = 15        # Move to archive tier after 15 days
+file_share_quota_gb = 100                   # Default file share quota in GB
+
+# API Management Configuration
+api_management_publisher_name = "My Organization"
+api_management_publisher_email = "admin@myorganization.com"
+api_management_sku_name = "Developer_1"  # Options: Developer_1, Basic_1, Basic_2, Standard_1, Standard_2, Premium_1, etc.
